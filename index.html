@@ -1,76 +1,1311 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Online QR Code Generator</title>
 
-    <link rel="stylesheet" href="style.css">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Free Online QR Code Generator
+</title>
+
+<link rel="stylesheet" href="style.css">
+
 </head>
+
 
 <body>
 
+
+<div id="overlay"></div>
+
+
+
+
 <header>
-    <h1 id="title">Free Online QR Code Generator</h1>
+
+
+<button id="settingsButton">
+
+⚙
+
+<span data-i18n="settings">
+Settings
+</span>
+
+</button>
+
+
+
+
+
+<div class="header-right">
+
+
+
+<div id="languageSelector">
+
+
+
+<span id="currentLanguage">
+
+🌐 English (United States)
+
+</span>
+
+
+
+
+<span class="arrow">
+
+▼
+
+</span>
+
+
+
+
+
+
+<div id="languageMenu">
+
+
+<div data-language="en">
+
+English (United States)
+
+</div>
+
+
+
+<div data-language="fr">
+
+Français (France)
+
+</div>
+
+
+
+<div data-language="ar">
+
+العربية
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<h1 data-i18n="title">
+
+Free Online QR Code Generator
+
+</h1>
+
+
+
+
+</div>
+
+
+
 </header>
+
+
+
+
+
+
+
 
 
 <main>
 
-    <section class="instant-section">
-
-        <h2>Instant QR Codes</h2>
-
-        <div class="modes">
-            <button>Contact</button>
-            <button>Website</button>
-            <button>WiFi</button>
-            <button>Email</button>
-            <button>Phone</button>
-            <button>SMS</button>
-            <button>Location</button>
-            <button>More</button>
-        </div>
-
-    </section>
 
 
-    <section class="generator">
-
-        <h2>Manual Generator</h2>
 
 
-        <div class="text-box">
-
-            <input id="qrInput" placeholder="Enter text">
-
-            <button class="icon-button" id="clear">
-                ✕
-            </button>
-
-            <button class="icon-button" id="paste">
-                📋
-            </button>
-
-        </div>
+<section id="instantSection">
 
 
-        <button id="generate">
-            Generate QR Code
-        </button>
+
+<h2 data-i18n="instantQR">
+
+Instant QR Codes
+
+</h2>
 
 
-        <div id="result">
 
-        </div>
 
-    </section>
+
+<div id="instantGrid">
+
+
+
+
+
+<button class="modeButton" data-mode="contact">
+
+📱
+
+<br>
+
+<span data-i18n="contact">
+
+Contact
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+<button class="modeButton" data-mode="website">
+
+🌐
+
+<br>
+
+<span data-i18n="website">
+
+Website
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+<button class="modeButton" data-mode="wifi">
+
+📶
+
+<br>
+
+<span data-i18n="wifi">
+
+WiFi
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+<button class="modeButton" data-mode="email">
+
+✉️
+
+<br>
+
+<span data-i18n="email">
+
+Email
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+<button class="modeButton" data-mode="phone">
+
+☎️
+
+<br>
+
+<span data-i18n="phone">
+
+Phone
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+<button class="modeButton" data-mode="location">
+
+📍
+
+<br>
+
+<span data-i18n="location">
+
+Location
+
+</span>
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+
+
+</section><section id="generator">
+
+
+
+<h2 data-i18n="manualGenerator">
+
+Manual Generator
+
+</h2>
+
+
+
+
+
+
+
+<div class="textBox">
+
+
+
+
+
+<textarea
+
+id="textInput"
+
+data-placeholder="textPlaceholder"
+
+placeholder="Type Your Text Here..."
+
+></textarea>
+
+
+
+
+
+
+
+<button id="clearText">
+
+✕
+
+</button>
+
+
+
+
+
+
+
+<button id="pasteText">
+
+📋
+
+</button>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="imageOptions">
+
+
+
+
+
+<button class="imageType active">
+
+PNG
+
+</button>
+
+
+
+
+
+
+<button class="imageType">
+
+JPG
+
+</button>
+
+
+
+
+
+
+<button class="imageType">
+
+SVG
+
+</button>
+
+
+
+
+
+
+<button class="imageType">
+
+WEBP
+
+</button>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button id="generateButton" data-i18n="generateQR">
+
+Generate QR Code
+
+</button>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="resultCard">
+
+
+
+
+
+<div id="qrPlaceholder" data-i18n="qrCode">
+
+QR CODE
+
+</div>
+
+
+
+
+
+
+
+<button id="downloadButton" data-i18n="download">
+
+Download
+
+</button>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
 
 
 </main>
 
 
+
+
+
+
+
+
+
+
+
+
+<!-- HISTORY -->
+
+
+
+<div id="historyArea">
+
+
+
+
+
+<div class="historyButtons">
+
+
+
+
+
+
+<button id="historyButton">
+
+
+🕘
+
+<span data-i18n="history">
+
+History
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+
+<button id="saveHistoryButton">
+
+
+💾
+
+<span data-i18n="saveToHistory">
+
+Save QR Code To History
+
+</span>
+
+
+</button>
+
+
+
+
+
+
+
+</div><div id="historyList">
+
+
+
+
+
+<div class="historyHeader">
+
+
+
+
+
+<span data-i18n="history">
+
+History
+
+</span>
+
+
+
+
+
+
+<span id="historyCount">
+
+0/1000
+
+</span>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div id="historyItems">
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SETTINGS POPUP -->
+
+
+
+<div id="settingsPopup" class="popup">
+
+
+
+
+
+
+<button class="closePopup">
+
+✕
+
+</button>
+
+
+
+
+
+
+
+<h2 data-i18n="settings">
+
+Settings
+
+</h2>
+
+
+
+
+
+
+
+
+
+<div class="setting">
+
+
+
+
+
+<span data-i18n="theme">
+
+Theme
+
+</span>
+
+
+
+
+
+
+
+<select id="themeSelect">
+
+
+
+
+
+
+<option value="light" data-i18n="light">
+
+Light
+
+</option>
+
+
+
+
+
+
+<option value="dark" data-i18n="dark">
+
+Dark
+
+</option>
+
+
+
+
+
+
+<option value="device" data-i18n="device">
+
+Device
+
+</option>
+
+
+
+
+
+
+
+</select>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="setting">
+
+
+
+
+
+<span data-i18n="historySaving">
+
+History Saving
+
+</span>
+
+
+
+
+
+
+
+<label>
+
+
+
+
+
+
+<input
+
+type="checkbox"
+
+id="autoSaveHistory"
+
+>
+
+
+
+
+
+
+
+<span data-i18n="autoSaveQR">
+
+Auto Save QR Codes
+
+</span>
+
+
+
+
+
+
+
+</label>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="setting">
+
+
+
+
+
+
+<span data-i18n="defaultQRName">
+
+Default QR Name
+
+</span>
+
+
+
+
+
+
+
+<select id="defaultQRName">
+
+
+
+
+
+
+
+<option value="Untitled QR - XXX">
+
+Untitled QR - XXX
+
+</option>
+
+
+
+
+
+
+
+<option value="QR Code - XXX">
+
+QR Code - XXX
+
+</option>
+
+
+
+
+
+
+
+<option value="QR - XXX">
+
+QR - XXX
+
+</option>
+
+
+
+
+
+
+
+<option value="QR Image - XXX">
+
+QR Image - XXX
+
+</option>
+
+
+
+
+
+
+
+</select>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="setting">
+
+
+
+
+
+
+<span data-i18n="defaultImage">
+
+Default Image Type
+
+</span>
+
+
+
+
+
+
+
+<select id="defaultImage">
+
+
+
+
+
+
+
+<option>
+
+PNG
+
+</option>
+
+
+
+
+
+
+
+<option>
+
+JPG
+
+</option>
+
+
+
+
+
+
+
+<option>
+
+SVG
+
+</option>
+
+
+
+
+
+
+
+<option>
+
+WEBP
+
+</option>
+
+
+
+
+
+
+
+</select>
+
+
+
+
+
+
+
+</div><div class="setting">
+
+
+
+
+
+<span data-i18n="defaultQRSize">
+
+Default QR Size
+
+</span>
+
+
+
+
+
+
+
+<select id="qrSize">
+
+
+
+
+
+
+
+<option>
+
+256px
+
+</option>
+
+
+
+
+
+
+
+<option selected>
+
+512px
+
+</option>
+
+
+
+
+
+
+
+<option>
+
+1024px
+
+</option>
+
+
+
+
+
+
+
+<option>
+
+2048px
+
+</option>
+
+
+
+
+
+
+
+</select>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SAVE QR POPUP -->
+
+
+
+<div id="savePopup" class="popup">
+
+
+
+
+
+
+<button class="closePopup">
+
+✕
+
+</button>
+
+
+
+
+
+
+
+<h2 data-i18n="saveQRCode">
+
+Save QR Code
+
+</h2>
+
+
+
+
+
+
+
+
+<input
+
+id="qrNameInput"
+
+data-placeholder="qrCodeNameInput"
+
+placeholder="QR Code Name"
+
+>
+
+
+
+
+
+
+
+<button id="saveQRButton" data-i18n="save">
+
+Save
+
+</button>
+
+
+
+
+
+
+
+<button id="cancelSaveButton" data-i18n="cancel">
+
+Cancel
+
+</button>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- DISCORD POPUP -->
+
+
+
+<div id="discordPopup" class="popup">
+
+
+
+
+
+
+<button class="closePopup">
+
+✕
+
+</button>
+
+
+
+
+
+
+
+<div class="discordLogo">
+
+Discord
+
+</div>
+
+
+
+
+
+
+
+<h3 data-i18n="enjoyedTool">
+
+Enjoyed The Tool?
+
+</h3>
+
+
+
+
+
+
+
+<p data-i18n="joinServer">
+
+Join Our Roblox Server To Support Us!
+
+</p>
+
+
+
+
+
+
+
+<button id="joinDiscordButton" data-i18n="join">
+
+Join
+
+</button>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<footer data-i18n="footer">
+
+© Shiny-Donate-Plus Owner / Karim
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+
+
+<script src="translations/en.js"></script>
+
+<script src="translations/fr.js"></script>
+
+<script src="translations/ar.js"></script>
+
+
+
+
+<script src="languages.js"></script>
+
+<script src="settings.js"></script>
+
+<script src="qr-engine.js"></script>
+
+<script src="history.js"></script>
+
 <script src="script.js"></script>
 
+
+
+
+
 </body>
+
 </html>
