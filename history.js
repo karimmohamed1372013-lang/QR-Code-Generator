@@ -1,662 +1,181 @@
 // ==========================
-// History System
-// ==========================
-
-
-const HISTORY_LIMIT = 1000;
-
-
-
-let historyData =
-JSON.parse(
-    localStorage.getItem("qrHistory")
-)
-||
-[];
-
-
-
-
-
-
-// Elements
-
-
-const historyItems =
-document.getElementById(
-    "historyItems"
-);
-
-
-
-const historyCount =
-document.getElementById(
-    "historyCount"
-);
-
-
-
-const historyButton =
-document.getElementById(
-    "historyButton"
-);
-
-
-
-const historyList =
-document.getElementById(
-    "historyList"
-);
-
-
-
-const saveHistoryButton =
-document.getElementById(
-    "saveHistoryButton"
-);
-
-
-
-const savePopup =
-document.getElementById(
-    "savePopup"
-);
-
-
-
-const qrNameInput =
-document.getElementById(
-    "qrNameInput"
-);
-
-
-
-const saveQRButton =
-document.getElementById(
-    "saveQRButton"
-);
-
-
-
-const cancelSaveButton =
-document.getElementById(
-    "cancelSaveButton"
-);
-
-
-
-
-
-
-// ==========================
 // Update History Display
 // ==========================
 
-
 function updateHistory(){
-
-
 
     if(!historyItems)
     return;
 
+    historyItems.innerHTML="";
 
-
-    historyItems.innerHTML = "";
-
-
-
-    historyCount.innerText =
-    historyData.length
-    +
-    "/"
-    +
+    historyCount.innerText=
+    historyData.length+
+    "/"+
     HISTORY_LIMIT;
-
-
-
-
-
-
 
     historyData.forEach((item,index)=>{
 
+        const row=
+        document.createElement("div");
 
+        row.className=
+        "historyRow";
 
-        let card =
-        document.createElement(
-            "div"
-        );
+        row.dataset.index=index;
 
+        row.innerHTML=`
 
+<div class="historyQR">
 
-        card.className =
-        "historyCard";
+<img src="${item.image}">
 
+</div>
 
+<div class="historyName">
 
+${item.name}
 
+</div>
 
+<div class="historyType">
 
-        card.innerHTML = `
+${item.type||"Text"}
 
-        <h3>
-        ${item.name}
-        </h3>
+</div>
 
-        <img src="${item.image}">
+<div class="historyDate">
 
-        <button class="viewHistory">
-        ${getTranslation("view")}
-        </button>
+${new Date(item.date).toLocaleDateString()}
 
-        <button class="deleteHistory">
-        ${getTranslation("delete")}
-        </button>
+</div>
 
-        `;
+<div class="historyView">
 
+<button
+class="viewHistory"
+>
 
+👁
 
+</button>
 
+</div>
 
+<div class="historyEdit">
 
+<button
+class="editHistory"
+>
 
-        card.querySelector(
-            ".viewHistory"
-        )
-        .onclick=()=>{
+✏
 
+</button>
 
+</div>
 
-            textInput.value =
-            item.text;
+<div class="historySelect">
 
+<input
+type="checkbox"
+class="historyCheckbox"
+>
 
+</div>
 
-            generateQR(
-                item.text
-            );
+`;
 
+        row.querySelector(".viewHistory").onclick=()=>{
 
-
-        };
-
-
-
-
-
-
-
-        card.querySelector(
-            ".deleteHistory"
-        )
-        .onclick=()=>{
-
-
-
-            deleteHistory(
-                index
-            );
-
-
+            openHistoryPreview(index);
 
         };
 
+        row.querySelector(".editHistory").onclick=()=>{
 
+            editHistory(index);
 
+        };
 
+        row.querySelector(".historyCheckbox").onchange=()=>{
 
+            updateSelection();
 
+        };
 
-
-        historyItems.appendChild(
-            card
-        );
-
-
+        historyItems.appendChild(row);
 
     });
 
-
-
+    updateSelection();
 
 }
 
 
-
-
-
-
-
-
-
 // ==========================
-// Save History
+// Multi Selection
 // ==========================
 
+function updateSelection(){
 
-function saveQRToHistory(name){
-
-
-
-    if(
-        historyData.length >= HISTORY_LIMIT
-    ){
-
-
-        alert(
-            getTranslation(
-            "saveLimitReached"
-            )
-        );
-
-
-        return false;
-
-
-    }
-
-
-
-
-
-
-    let canvas =
-    qrPlaceholder.querySelector(
-        "canvas"
+    const checks=
+    document.querySelectorAll(
+    ".historyCheckbox"
     );
 
+    let selected=[];
 
+    checks.forEach((box,i)=>{
 
-    let image =
-    qrPlaceholder.querySelector(
-        "img"
-    );
-
-
-
-
-
-
-    let qrImage =
-    "";
-
-
-
-
-
-    if(canvas){
-
-
-        qrImage =
-        canvas.toDataURL(
-            "image/png"
-        );
-
-
-    }
-
-    else if(image){
-
-
-        qrImage =
-        image.src;
-
-
-    }
-
-
-
-
-
-
-
-    if(!qrImage)
-    return false;
-
-
-
-
-
-
-
-    historyData.unshift({
-
-
-
-        name:name,
-
-
-
-        text:currentQRText,
-
-
-
-        image:qrImage,
-
-
-
-        date:
-        new Date()
-        .toISOString()
-
-
+        if(box.checked)
+        selected.push(i);
 
     });
 
-
-
-
-
-
-
-    localStorage.setItem(
-
-        "qrHistory",
-
-        JSON.stringify(
-            historyData
-        )
-
+    const viewButton=
+    document.getElementById(
+    "viewSelectedButton"
     );
 
-
-
-
-
-
-    updateHistory();
-
-
-
-    return true;
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==========================
-// Delete History
-// ==========================
-
-
-function deleteHistory(index){
-
-
-
-    historyData.splice(
-        index,
-        1
+    const downloadButton=
+    document.getElementById(
+    "downloadSelectedButton"
     );
 
+    if(!viewButton||!downloadButton)
+    return;
 
+    if(selected.length===0){
 
-    localStorage.setItem(
+        viewButton.disabled=true;
+        downloadButton.disabled=true;
 
-        "qrHistory",
+        viewButton.classList.add("disabledAction");
+        downloadButton.classList.add("disabledAction");
 
-        JSON.stringify(
-            historyData
-        )
-
-    );
-
-
-
-    updateHistory();
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==========================
-// Save Popup
-// ==========================
-
-
-function openSavePopup(){
-
-
-
-    if(savePopup){
-
-
-
-        savePopup.style.display =
-        "block";
-
-
-
-        overlay.style.display =
-        "block";
-
-
-
-        qrNameInput.value =
-        "";
-
-
+        viewButton.innerHTML="👁 View";
+        downloadButton.innerHTML="⬇ Download";
 
     }
 
+    else{
 
+        viewButton.disabled=false;
+        downloadButton.disabled=false;
 
-}
+        viewButton.classList.remove("disabledAction");
+        downloadButton.classList.remove("disabledAction");
 
+        viewButton.innerHTML=
+        "👁 View ("+
+        selected.length+
+        ")";
 
+        downloadButton.innerHTML=
+        "⬇ Download ("+
+        selected.length+
+        ")";
 
-
-
-
-
-if(saveHistoryButton){
-
-
-
-    saveHistoryButton.onclick=()=>{
-
-
-
-        openSavePopup();
-
-
-
-    };
-
-
+    }
 
 }
-
-
-
-
-
-
-
-
-
-if(saveQRButton){
-
-
-
-    saveQRButton.onclick=()=>{
-
-
-
-        let name =
-        qrNameInput.value.trim();
-
-
-
-
-        if(name===""){
-
-
-
-            let defaultName =
-            localStorage.getItem(
-                "defaultQRName"
-            )
-            ||
-            "Untitled QR - XXX";
-
-
-
-            name =
-            defaultName.replace(
-
-                "XXX",
-
-                Date.now()
-
-            );
-
-
-
-        }
-
-
-
-
-
-
-
-        if(
-            saveQRToHistory(
-                name
-            )
-        ){
-
-
-
-            closeAllPopups();
-
-
-
-        }
-
-
-
-    };
-
-
-
-}
-
-
-
-
-
-
-
-
-
-if(cancelSaveButton){
-
-
-
-    cancelSaveButton.onclick=()=>{
-
-
-
-        closeAllPopups();
-
-
-
-    };
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==========================
-// Cancel Confirmation
-// ==========================
-
-
-function askCancelSave(){
-
-
-
-    return confirm(
-        getTranslation(
-            "cancelConfirm"
-        )
-    );
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==========================
-// History Open / Close
-// ==========================
-
-
-if(historyButton){
-
-
-
-    historyButton.onclick=()=>{
-
-
-
-        historyList.classList.toggle(
-            "open"
-        );
-
-
-
-    };
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==========================
-// Initial Load
-// ==========================
-
-
-updateHistory();

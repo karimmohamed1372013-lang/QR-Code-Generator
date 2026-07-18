@@ -1,6 +1,4 @@
-// ==========================
-// Main Script Controller
-// ==========================
+
 
 
 
@@ -65,10 +63,6 @@ document.getElementById(
 
 
 
-const textInput =
-document.getElementById(
-    "textInput"
-);
 
 
 
@@ -574,10 +568,7 @@ document.getElementById(
 
 
 
-const instantButtons =
-document.querySelectorAll(
-    ".modeButton"
-);
+
 
 
 
